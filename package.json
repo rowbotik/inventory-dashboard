@@ -1,0 +1,26 @@
+{
+  "name": "inventory-dashboard",
+  "version": "1.0.0",
+  "description": "Full-stack Node.js/Express dashboard for tracking 3D printing inventory",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "inventory",
+    "dashboard",
+    "3d-printing",
+    "express",
+    "sqlite"
+  ],
+  "author": "Alex Buchan",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "sqlite3": "^5.1.6"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

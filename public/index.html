@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventory Dashboard</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <h1>📦 Inventory Dashboard</h1>
+        <div class="header-controls">
+          <span id="last-updated" class="last-updated">Updating...</span>
+          <button id="refresh-btn" class="btn-refresh" title="Manual refresh">🔄</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Overall Stats -->
+    <section class="stats-section">
+      <div class="stat-card">
+        <div class="stat-label">Total Target</div>
+        <div class="stat-value" id="stat-total-target">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">In Stock</div>
+        <div class="stat-value" id="stat-total-quantity">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Remaining</div>
+        <div class="stat-value" id="stat-remaining">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Overall Progress</div>
+        <div class="stat-value" id="stat-progress">—</div>
+      </div>
+    </section>
+
+    <!-- Overall Progress Bar -->
+    <div class="overall-progress">
+      <div class="progress-bar-wrapper">
+        <div class="progress-bar" id="overall-progress-bar" style="width: 0%"></div>
+      </div>
+      <div class="progress-labels">
+        <span id="progress-text">0%</span>
+      </div>
+    </div>
+
+    <!-- Status Summary -->
+    <section class="status-summary">
+      <div class="status-item">
+        <span class="status-badge pending">Pending</span>
+        <span id="count-pending">0</span>
+      </div>
+      <div class="status-item">
+        <span class="status-badge in-progress">In Progress</span>
+        <span id="count-in-progress">0</span>
+      </div>
+      <div class="status-item">
+        <span class="status-badge complete">Complete</span>
+        <span id="count-complete">0</span>
+      </div>
+    </section>
+
+    <!-- Add New Item Form -->
+    <section class="add-item-section">
+      <h2>Add New Item</h2>
+      <form id="add-item-form" class="add-item-form">
+        <input type="text" id="new-item-name" placeholder="Item name" required>
+        <input type="text" id="new-item-category" placeholder="Category" required>
+        <input type="number" id="new-item-target" placeholder="Target qty" min="0" value="0">
+        <button type="submit" class="btn-primary">Add Item</button>
+      </form>
+    </section>
+
+    <!-- Inventory Sections -->
+    <main class="inventory-sections" id="inventory-sections">
+      <!-- Populated by JavaScript -->
+    </main>
+  </div>
+
+  <!-- Hidden template for item card -->
+  <template id="item-card-template">
+    <div class="item-card" data-id="">
+      <div class="item-header">
+        <span class="item-name"></span>
+        <button class="btn-delete" title="Delete">🗑️</button>
+      </div>
+
+      <div class="item-status">
+        <span class="status-badge"></span>
+      </div>
+
+      <div class="item-progress">
+        <div class="progress-bar-wrapper">
+          <div class="progress-bar"></div>
+        </div>
+        <div class="progress-text">
+          <span class="progress-value"></span> / <span class="target-value"></span>
+        </div>
+      </div>
+
+      <div class="item-stats">
+        <div class="stat">
+          <span class="label">In Stock</span>
+          <input type="number" class="quantity-input" min="0">
+        </div>
+        <div class="stat">
+          <span class="label">Remaining</span>
+          <span class="value remaining-value"></span>
+        </div>
+      </div>
+
+      <div class="item-actions">
+        <button class="btn-status" data-status="pending">Pending</button>
+        <button class="btn-status" data-status="in_progress">In Progress</button>
+        <button class="btn-status" data-status="complete">✓ Complete</button>
+      </div>
+    </div>
+  </template>
+
+  <script src="/app.js"></script>
+</body>
+</html>
